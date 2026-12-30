@@ -4,11 +4,30 @@
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg) [![Node >=20](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](https://nodejs.org/)
 
-`genesis-worker-router` routes work across explicitly injected providers while sharing a deadline, attempt budget, concurrency limit, daily account cap, cooldown, and output bound. It accepts a provider callback or an opt-in session CLI adapter and returns explicit success or structured failure data. Credentials, provider identity, model selection, and cost remain the caller’s responsibility.
+Set **one time limit and retry budget** for an AI request, even if more than one worker could answer. If a worker is unavailable, your app can try another eligible worker while time remains.
 
 **Shared request budgets.** **Explicit provider contracts.** **Bounded process output.**
 
 [Use cases](#use-cases) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [API](#api) · [Comparison](#comparison) · [Limitations](#limitations) · [Related components](#related-components)
+
+## How much time is left for a retry?
+
+Suppose a summary has two allowed attempts and ten seconds total. The first worker fails after six seconds. The next eligible worker gets at most the remaining four seconds, so a retry cannot silently restart the clock.
+
+- **Keep a queue manageable** — Limit simultaneous calls when several people submit work at once. Each request must find an available slot before its deadline.
+- **Handle unreliable services** — Give a failing provider time to recover. The router can select another configured option and report which provider answered.
+
+> [!TIP]
+> Run `node examples/demo.cjs`. The [offline worker](examples/demo.cjs) echoes the request in one attempt and leaves unreported usage and cost as `null`.
+
+Your application supplies authorized providers and account limits. A timeout may leave a worker busy if it ignores cancellation.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
+`genesis-worker-router` routes work across explicitly injected providers while sharing a deadline, attempt budget, concurrency limit, daily account cap, cooldown, and output bound. It accepts a provider callback or an opt-in session CLI adapter and returns explicit success or structured failure data. Credentials, provider identity, model selection, and cost remain the caller’s responsibility.
+
+</details>
 
 ## Use cases
 
