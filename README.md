@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Moved to `genesis-suite`.** Keep your current installation. For updates and new issues, use the maintained project. This repository preserves the previous version and its history.
+>
+> **[Open genesis-suite](../../../../genesis-suite/tree/codex/initial-release/modules/genesis-worker-router)** · [Download this component only](../../../../genesis-suite/releases/download/standalone-2026.12/genesis-worker-router.zip)
+
 ![Worker Router](docs/cover-v2.svg)
 
 # genesis-worker-router
@@ -53,8 +58,7 @@ A provider must return an object with explicit `ok: true` or `ok: false`. Succes
 ## Quickstart
 
 ```sh
-git clone https://github.com/Wassimyounes01/genesis-worker-router.git
-cd genesis-worker-router
+# Open a terminal inside the extracted project folder.
 npm test
 npm run demo
 ```
@@ -109,8 +113,8 @@ The tests cover malformed limits and provider results, pre-abort behavior, non-r
 
 ## Related components
 
-- [genesis-plan-graph](https://github.com/Wassimyounes01/genesis-plan-graph) selects dependency-ready work before dispatch.
-- [genesis-task-ledger](https://github.com/Wassimyounes01/genesis-task-ledger) records checks, artifact proofs, and independent review.
-- [genesis-task-adaptation](https://github.com/Wassimyounes01/genesis-task-adaptation) records feedback and durable rechecks.
-- [genesis-context-graph](https://github.com/Wassimyounes01/genesis-context-graph) matches current source-backed context.
-- [genesis-suite](https://github.com/Wassimyounes01/genesis-suite) integrates the public modules.
+- **genesis-plan-graph** selects dependency-ready work before dispatch.
+- **genesis-task-ledger** records checks, artifact proofs, and independent review.
+- **genesis-task-adaptation** records feedback and durable rechecks.
+- **genesis-context-graph** matches current source-backed context.
+- **genesis-suite** integrates the public modules.
